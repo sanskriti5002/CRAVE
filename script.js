@@ -798,6 +798,15 @@ scheduleForm.addEventListener('submit', async (e) => {
         
         const orderData = await res.json();
         
+        if (!res.ok || orderData.error) {
+            throw new Error(orderData.error || 'Failed to create order');
+        }
+        
+        if (!orderData.key_id || !orderData.amount || !orderData.id) {
+            console.error('Invalid order response:', orderData);
+            throw new Error('Invalid order response from server');
+        }
+        
         const options = {
             key: orderData.key_id, // Dynamically fetched from the backend
             amount: orderData.amount,

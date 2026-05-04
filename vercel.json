@@ -1,12 +1,28 @@
 {
   "version": 2,
-  "public": true,
-  "buildCommand": "echo 'build complete'",
+  "framework": null,
+  "buildCommand": "npm install",
   "outputDirectory": "./",
+  "public": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
+    },
+    {
+      "source": "/(.*\\.(html|css|js|json|png|jpg|jpeg|gif|svg|ico))",
+      "destination": "/$1"
     },
     {
       "source": "/(.*)",
